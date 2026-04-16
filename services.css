@@ -1,0 +1,198 @@
+/* ===== Global Reset & Layout Foundation ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ===== Design System - Color Variables ===== */
+:root {
+    --cyan: #00f0ff;
+    --cyan-glow: rgba(0, 240, 255, 0.4);
+    --white: #ffffff;
+    --black: #0a0a0a;
+}
+
+/* ===== Body & Typography ===== */
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black);
+    color: var(--white);
+    overflow-x: hidden;
+}
+
+/* Bold headings with premium font family */
+h1, h2, h3, h4, h5, h6 { font-family: 'Space Grotesk', sans-serif; }
+
+/* ===== Glassmorphism Effects ===== */
+/* Frosted glass look - subtle with slight transparency */
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px 0 rgba(0, 240, 255, 0.1);
+}
+
+/* Darker, more opaque glass effect for headers/navigation */
+.glass-strong {
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+}
+
+/* ===== Animated Gradient Background ===== */
+/* Subtle shifting gradient creates depth and visual movement */
+.bg-animated {
+    background: linear-gradient(-45deg, #0a0a0a, #0f172a, #001a1a, #0a0a0a);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== Glow Effects ===== */
+/* Text glow - adds neon-like quality to important text */
+.text-glow {
+    text-shadow: 0 0 20px var(--cyan-glow), 0 0 40px rgba(0, 240, 255, 0.3);
+}
+
+/* Element glow - cyan box shadow for visual emphasis */
+.glow-cyan {
+    box-shadow: 0 0 20px var(--cyan-glow), 0 0 40px rgba(0, 240, 255, 0.2);
+}
+
+/* ===== Navigation Link Styles ===== */
+/* Links have a refined underline animation on interaction */
+.nav-link {
+    position: relative;
+    color: rgba(255, 255, 255, 0.7);
+    transition: color 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: #00f0ff;
+}
+
+/* Animated underline grows from left to right with glow */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #00f0ff;
+    transition: width 0.3s;
+    box-shadow: 0 0 10px #00f0ff;
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+    width: 100%;
+}
+
+/* ===== Primary Button Styles ===== */
+/* Cyan gradient button with subtle lift on hover */
+.btn-cyan {
+    background: linear-gradient(135deg, #00f0ff 0%, #00c8cc 100%);
+    color: #0a0a0a;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-cyan:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 240, 255, 0.4);
+}
+
+/* ===== Service Card Interactions ===== */
+/* Cards use 3D perspective for depth, with smooth cubic-bezier easing */
+.service-card {
+    transform-style: preserve-3d;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Sliding light effect that sweeps across card on hover */
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.1), transparent);
+    transition: 0.5s;
+}
+
+.service-card:hover::before {
+    left: 100%;                         /* Light sweeps from left to right */
+}
+
+/* Card lifts and tilts slightly on hover for depth */
+.service-card:hover {
+    transform: translateY(-10px) rotateX(5deg);
+    box-shadow: 0 25px 50px rgba(0, 240, 255, 0.2);
+    border-color: rgba(0, 240, 255, 0.5);
+}
+
+/* ===== Service Icon Animation ===== */
+/* Icons scale up and glow when card is hovered */
+.service-icon {
+    transition: all 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.2) rotate(5deg);
+    filter: drop-shadow(0 0 20px rgba(0, 240, 255, 0.6));
+}
+
+/* ===== Bento Grid Layout ===== */
+/* 3-column grid with some items spanning multiple cells for varied layout */
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.bento-item {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Large items span 2 columns and 2 rows for visual hierarchy */
+.bento-item.large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* ===== Custom Scrollbar ===== */
+/* Styled scrollbar that matches the cyan accent color scheme */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00f0ff;
+    border-radius: 4px;
+}
+
+/* ===== Grid Overlay ===== */
+/* Subtle grid pattern for cyberpunk aesthetic */
+.grid-lines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: 0;
+    pointer-events: none;
+}

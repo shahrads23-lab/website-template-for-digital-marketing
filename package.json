@@ -1,0 +1,26 @@
+{
+  "name": "forgithub",
+  "version": "1.0.0",
+  "description": "A sleek, futuristic web agency website built with HTML, CSS, and JavaScript. Features smooth animations, responsive design, and a cyberpunk aesthetic.",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "gsap": "^3.15.0",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "react-router-dom": "^7.14.1",
+    "typescript": "^6.0.2",
+    "vite": "^8.0.8"
+  }
+}
